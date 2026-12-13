@@ -5197,7 +5197,7 @@ window.SEED_DATA = {
   "unitNames": {},
   "vendImportedAt": "2026-11-18T17:55:00"
  },
- "version": "2026-12-13-map",
+ "version": "2026-12-13-map2",
  "locPatch": [
   {
    "id": "R1-3-5",
@@ -6420,5 +6420,1607 @@ window.SEED_DATA = {
     }
    ]
   }
- ]
+ ],
+ "wordBase": {
+  "R1-1-1": {
+   "items": [
+    {
+     "code": "15901",
+     "note": "TALL CLASSIC"
+    }
+   ],
+   "raw": "15901 TALL CLASSIC",
+   "kind": "room"
+  },
+  "R1-1-4": {
+   "items": [
+    {
+     "code": "15902",
+     "note": "TALL BUTTON"
+    }
+   ],
+   "raw": "15902 TALL BUTTON",
+   "kind": "room"
+  },
+  "R1-2-1": {
+   "items": [
+    {
+     "code": "AS2090",
+     "note": "RILEE PLF"
+    }
+   ],
+   "raw": "AS2090 RILEE PLF",
+   "kind": "room"
+  },
+  "R1-2-2": {
+   "items": [
+    {
+     "code": "AS2091",
+     "note": "RILEE LOAFER"
+    }
+   ],
+   "raw": "AS2091 RILEE LOAFER",
+   "kind": "room"
+  },
+  "R1-2-3": {
+   "items": [
+    {
+     "code": "AS2125",
+     "note": "LOAFER PLF"
+    }
+   ],
+   "raw": "AS2125 LOAFER PLF",
+   "kind": "room"
+  },
+  "R1-2-4": {
+   "items": [
+    {
+     "code": "AS5030",
+     "note": "LORNE"
+    },
+    {
+     "code": "AS7034",
+     "note": "Norven"
+    }
+   ],
+   "raw": "AS5030 LORNE / / AS7034 Norven",
+   "kind": "room"
+  },
+  "R1-2-5": {
+   "items": [
+    {
+     "code": "AS2100",
+     "note": "BRETT"
+    },
+    {
+     "code": "AS2118",
+     "note": "BRETT MEN"
+    }
+   ],
+   "raw": "AS2100 BRETT / / AS2118 BRETT MEN",
+   "kind": "room"
+  },
+  "R1-2-6": {
+   "items": [
+    {
+     "code": "EA1024",
+     "note": "Morris"
+    },
+    {
+     "code": "AS7034",
+     "note": "Norven"
+    }
+   ],
+   "raw": "Ea1024 Morris / AS7034 Norven",
+   "kind": "room"
+  },
+  "R1-3-1": {
+   "items": [
+    {
+     "code": "AS7022",
+     "note": "MILLE"
+    }
+   ],
+   "raw": "AS7022 MILLE",
+   "kind": "room"
+  },
+  "R1-3-2": {
+   "items": [
+    {
+     "code": "EA1026",
+     "note": "Pielet"
+    }
+   ],
+   "raw": "EA1026 Pielet",
+   "kind": "room"
+  },
+  "R1-3-3": {
+   "items": [
+    {
+     "code": "EA1027",
+     "note": "Pommie"
+    }
+   ],
+   "raw": "EA1027 Pommie",
+   "kind": "room"
+  },
+  "R1-3-4": {
+   "items": [
+    {
+     "code": "AS7006",
+     "note": "PUFFY"
+    },
+    {
+     "code": "15607",
+     "note": "POPO"
+    }
+   ],
+   "raw": "AS7006 PUFFY / / 15607 POPO",
+   "kind": "room"
+  },
+  "R1-3-5": {
+   "items": [
+    {
+     "code": "UEZ3021",
+     "note": "DONNA"
+    },
+    {
+     "code": "AS3112",
+     "note": "GLACIAL"
+    }
+   ],
+   "raw": "UEZ3021 DONNA / / AS3112 GLACIAL",
+   "kind": "room"
+  },
+  "R1-3-6": {
+   "items": [
+    {
+     "code": "AS3065",
+     "note": "SHORT ZIP"
+    },
+    {
+     "code": "UEA3023",
+     "note": "Talia"
+    }
+   ],
+   "raw": "AS3065 SHORT ZIP / / UEA3023-Talia",
+   "kind": "room"
+  },
+  "R2-1-1": {
+   "items": [
+    {
+     "code": "AS2061",
+     "note": "HIPPIE (SIZE41-44)"
+    },
+    {
+     "code": "AS3155",
+     "note": "PARKLYN"
+    }
+   ],
+   "raw": "AS2061 HIPPIE (SIZE41-44) / AS3155 PARKLYN",
+   "kind": "room"
+  },
+  "R2-2-1": {
+   "items": [
+    {
+     "code": "AS2115",
+     "note": "TAY / (CHOC/PINK/ AQUA)"
+    }
+   ],
+   "raw": "AS2115 TAY / (CHOC/PINK/ AQUA)",
+   "kind": "room"
+  },
+  "R2-2-2": {
+   "items": [
+    {
+     "code": "AS2115",
+     "note": "TAY / (BR/ OLIVE/TUAPE)"
+    }
+   ],
+   "raw": "AS2115 TAY / (BR/ OLIVE/TUAPE)",
+   "kind": "room"
+  },
+  "R2-2-3": {
+   "items": [],
+   "raw": "",
+   "kind": "room"
+  },
+  "R2-2-4": {
+   "items": [
+    {
+     "code": "AS2061",
+     "note": "HIPPIE"
+    }
+   ],
+   "raw": "AS2061 / HIPPIE",
+   "kind": "room"
+  },
+  "R2-2-5": {
+   "items": [
+    {
+     "code": "AS2114",
+     "note": "TAY PLF"
+    },
+    {
+     "code": "AS2077",
+     "note": "MUSA"
+    }
+   ],
+   "raw": "AS2114 TAY PLF / / AS2077 MUSA",
+   "kind": "room"
+  },
+  "R2-3-1": {
+   "items": [
+    {
+     "code": "AS3033",
+     "note": "RONNIE"
+    }
+   ],
+   "raw": "AS 3033 RONNIE",
+   "kind": "room"
+  },
+  "R2-3-2": {
+   "items": [
+    {
+     "code": "AS3067",
+     "note": "SAYLOR"
+    }
+   ],
+   "raw": "AS 3067 SAYLOR",
+   "kind": "room"
+  },
+  "R2-3-3": {
+   "items": [
+    {
+     "code": "AS3038",
+     "note": "ULTRA MINI PLF"
+    }
+   ],
+   "raw": "AS3038 / ULTRA MINI PLF",
+   "kind": "room"
+  },
+  "R2-3-4": {
+   "items": [
+    {
+     "code": "AS2062",
+     "note": "HIPPIE PLF"
+    },
+    {
+     "code": "AS3166",
+     "note": "ZERIN"
+    }
+   ],
+   "raw": "AS2062 HIPPIE PLF / / AS3166 / ZERIN",
+   "kind": "room"
+  },
+  "R2-3-5": {
+   "items": [
+    {
+     "code": "UEA2001",
+     "note": "GABRI"
+    },
+    {
+     "code": "AS3150",
+     "note": "Oatha PLF"
+    }
+   ],
+   "raw": "UEA2001 GABRI / / AS 3150 / Oatha PLF",
+   "kind": "room"
+  },
+  "R3-1-1": {
+   "items": [
+    {
+     "code": "AS3049K",
+     "note": "ELIANA"
+    },
+    {
+     "code": "AS3141K",
+     "note": "Ribelle kids"
+    }
+   ],
+   "raw": "AS3049K ELIANA / / AS3141K Ribelle kids",
+   "kind": "room"
+  },
+  "R3-1-2": {
+   "items": [
+    {
+     "code": "AS2055K",
+     "note": "KIDS MUFFIN"
+    },
+    {
+     "code": "AS2083K",
+     "note": "KIDS HOMEY"
+    }
+   ],
+   "raw": "AS2055K / KIDS MUFFIN / / AS2083K KIDS HOMEY",
+   "kind": "room"
+  },
+  "R3-1-3": {
+   "items": [
+    {
+     "code": "ASA045",
+     "note": ""
+    },
+    {
+     "code": "ASA044",
+     "note": ""
+    },
+    {
+     "code": "ASA032",
+     "note": ""
+    },
+    {
+     "code": "ASA038",
+     "note": ""
+    },
+    {
+     "code": "ASA027",
+     "note": ""
+    },
+    {
+     "code": "ASA028",
+     "note": ""
+    },
+    {
+     "code": "ASA047",
+     "note": ""
+    },
+    {
+     "code": "ASA029",
+     "note": ""
+    },
+    {
+     "code": "ASA030",
+     "note": ""
+    },
+    {
+     "code": "ASA043",
+     "note": ""
+    },
+    {
+     "code": "ASA025",
+     "note": ""
+    },
+    {
+     "code": "ASA037",
+     "note": ""
+    },
+    {
+     "code": "ASA031",
+     "note": ""
+    },
+    {
+     "code": "ASA034",
+     "note": ""
+    },
+    {
+     "code": "ASA054",
+     "note": "AMBRELLE"
+    },
+    {
+     "code": "ASA036",
+     "note": "QUIANA / / (BAGS)"
+    },
+    {
+     "code": "ASA066",
+     "note": ""
+    },
+    {
+     "code": "ASA068",
+     "note": ""
+    },
+    {
+     "code": "ASA046",
+     "note": ""
+    }
+   ],
+   "raw": "ASA045 / ASA044 / / ASA032 / ASA038 / / ASA027 / ASA028 / / ASA047 / ASA029 / / ASA030 / ASA043 / / ASA025 / ASA037 / / ASA031 / ASA034 / / ASA054 / AMBRELLE / / ASA036 QUIANA / / (BAGS) / / / ASA066 / ASA068 / / ASA046",
+   "kind": "room"
+  },
+  "R3-2-1": {
+   "items": [
+    {
+     "code": "AS3105K",
+     "note": "Melub"
+    }
+   ],
+   "raw": "AS3105K Melub",
+   "kind": "room"
+  },
+  "R3-2-2": {
+   "items": [
+    {
+     "code": "AS2063K",
+     "note": "KIDS HIPPIE"
+    },
+    {
+     "code": "AS2043K",
+     "note": "KIDS WAFFLE"
+    }
+   ],
+   "raw": "AS2063K / KIDS HIPPIE / / AS2043K KIDS WAFFLE",
+   "kind": "room"
+  },
+  "R3-3-1": {
+   "items": [
+    {
+     "code": "AS2121K",
+     "note": "Riliee Kids"
+    }
+   ],
+   "raw": "AS2121K Riliee Kids",
+   "kind": "room"
+  },
+  "R3-3-2": {
+   "items": [
+    {
+     "code": "AS3168K",
+     "note": "Baby Critty"
+    },
+    {
+     "code": "AS3167K",
+     "note": "Bayby Shearli"
+    }
+   ],
+   "raw": "AS3168K Baby Critty / AS3167K Bayby Shearli",
+   "kind": "room"
+  },
+  "R3-4-1": {
+   "items": [
+    {
+     "code": "EA5046N",
+     "note": ""
+    }
+   ],
+   "raw": "EA5046N",
+   "kind": "room"
+  },
+  "R3-4-2": {
+   "items": [
+    {
+     "code": "AS2119K",
+     "note": "KIDS TAY"
+    },
+    {
+     "code": "AS3083K",
+     "note": "KIDS PARKYR"
+    }
+   ],
+   "raw": "AS2119K KIDS TAY / / AS3083K KIDS PARKYR",
+   "kind": "room"
+  },
+  "R3-5-1": {
+   "items": [
+    {
+     "code": "512015",
+     "note": "Men Moccasin"
+    }
+   ],
+   "raw": "512015 / Men Moccasin",
+   "kind": "room"
+  },
+  "R3-5-2": {
+   "items": [
+    {
+     "code": "AS3166K",
+     "note": "Zerin kids"
+    }
+   ],
+   "raw": "As3166k / Zerin kids",
+   "kind": "room"
+  },
+  "R3-6-1": {
+   "items": [
+    {
+     "code": "AS2095",
+     "note": "TRISTEN"
+    }
+   ],
+   "raw": "AS2095 TRISTEN",
+   "kind": "room"
+  },
+  "R3-6-2": {
+   "items": [
+    {
+     "code": "AS3032K",
+     "note": "KIDS COATED"
+    }
+   ],
+   "raw": "AS3032K KIDS COATED",
+   "kind": "room"
+  },
+  "R3-7-1": {
+   "items": [
+    {
+     "code": "EA4037",
+     "note": "STEPHANIE"
+    }
+   ],
+   "raw": "EA4037 / STEPHANIE",
+   "kind": "room"
+  },
+  "R3-7-2": {
+   "items": [
+    {
+     "code": "AS3029K",
+     "note": "NOEL"
+    }
+   ],
+   "raw": "AS3029K NOEL",
+   "kind": "room"
+  },
+  "R3-8-1": {
+   "items": [
+    {
+     "code": "EA4035",
+     "note": "LORRINE"
+    }
+   ],
+   "raw": "EA4035 / LORRINE",
+   "kind": "room"
+  },
+  "R3-8-2": {
+   "items": [
+    {
+     "code": "AS3030",
+     "note": "NOLAN"
+    }
+   ],
+   "raw": "AS3030 NOLAN",
+   "kind": "room"
+  },
+  "R4-1-1": {
+   "items": [
+    {
+     "code": "AS3129",
+     "note": "Cozira"
+    }
+   ],
+   "raw": "AS3129-Cozira",
+   "kind": "room"
+  },
+  "R4-1-2": {
+   "items": [
+    {
+     "code": "UGG1115134",
+     "note": "W CLUGGETTE"
+    },
+    {
+     "code": "EAZ075",
+     "note": "Warm Pack"
+    }
+   ],
+   "raw": "UGG1115134- W CLUGGETTE / EAZ075-Warm Pack",
+   "kind": "room"
+  },
+  "R4-1-3": {
+   "items": [
+    {
+     "code": "AS2140",
+     "note": "MARDEN"
+    }
+   ],
+   "raw": "AS2140 MARDEN",
+   "kind": "room"
+  },
+  "R4-2-1": {
+   "items": [
+    {
+     "code": "UGG1115030",
+     "note": "W ESSENTIAL MINI"
+    },
+    {
+     "code": "UGG1166732",
+     "note": "W ESSENTIAL ULTRA MINI"
+    }
+   ],
+   "raw": "UGG1115030 W ESSENTIAL MINI / / UGG1166732 W ESSENTIAL ULTRA MINI",
+   "kind": "room"
+  },
+  "R4-2-2": {
+   "items": [
+    {
+     "code": "UR8012",
+     "note": "Sovra Shawl"
+    },
+    {
+     "code": "AS8014",
+     "note": "Velune Scarf"
+    },
+    {
+     "code": "AS8011",
+     "note": "Arven Scarf"
+    },
+    {
+     "code": "UR8010",
+     "note": "Hugra Shawl"
+    }
+   ],
+   "raw": "UR8012-Sovra Shawl / AS8014-Velune Scarf / AS8011-Arven Scarf / UR8010-Hugra Shawl",
+   "kind": "room"
+  },
+  "R4-2-3": {
+   "items": [],
+   "raw": "",
+   "kind": "room"
+  },
+  "R4-3-1": {
+   "items": [
+    {
+     "code": "AS5026",
+     "note": "Branor"
+    },
+    {
+     "code": "AS5026M",
+     "note": "BRANOR MEN"
+    }
+   ],
+   "raw": "AS5026 Branor / AS5026M BRANOR MEN",
+   "kind": "room"
+  },
+  "R4-3-2": {
+   "items": [
+    {
+     "code": "UR8011",
+     "note": "Wynel Shawl"
+    }
+   ],
+   "raw": "UR8011-Wynel Shawl",
+   "kind": "room"
+  },
+  "R4-3-3": {
+   "items": [
+    {
+     "code": "EA7090",
+     "note": "CLOVEY"
+    },
+    {
+     "code": "BA1022",
+     "note": ""
+    }
+   ],
+   "raw": "EA7090 CLOVEY / / BA1022",
+   "kind": "room"
+  },
+  "R5-1-1": {
+   "items": [
+    {
+     "code": "15820",
+     "note": ""
+    },
+    {
+     "code": "15720",
+     "note": "BIG SIZE"
+    },
+    {
+     "code": "AS7061",
+     "note": "Lunelle"
+    },
+    {
+     "code": "AS7048",
+     "note": "Melie Curl"
+    },
+    {
+     "code": "EA7114",
+     "note": "ELLERY"
+    },
+    {
+     "code": "AS5035",
+     "note": "CAVERO"
+    }
+   ],
+   "raw": "15820/15720 BIG SIZE / / AS7061 Lunelle / AS7048 Melie Curl / EA7114 ELLERY / AS5035 CAVERO",
+   "kind": "room"
+  },
+  "R5-1-2": {
+   "items": [
+    {
+     "code": "EA2047",
+     "note": "LEANNA"
+    },
+    {
+     "code": "AS3170",
+     "note": "Heston"
+    },
+    {
+     "code": "AS2126",
+     "note": "CANILA"
+    }
+   ],
+   "raw": "EA2047 LEANNA / / AS3170 Heston / / AS2126 CANILA",
+   "kind": "room"
+  },
+  "R5-2-1": {
+   "items": [
+    {
+     "code": "AS3068",
+     "note": "JADE"
+    },
+    {
+     "code": "AS3028",
+     "note": "JULIA(CHOC)"
+    },
+    {
+     "code": "AS7063",
+     "note": "Marlo"
+    }
+   ],
+   "raw": "AS3068 JADE / / AS3028 JULIA(CHOC) / AS7063-Marlo",
+   "kind": "room"
+  },
+  "R5-2-2": {
+   "items": [
+    {
+     "code": "15701",
+     "note": "MINI CLASSIC"
+    }
+   ],
+   "raw": "15701 MINI CLASSIC",
+   "kind": "room"
+  },
+  "R5-3-1": {
+   "items": [
+    {
+     "code": "15801",
+     "note": "SHORT CLASSIC"
+    }
+   ],
+   "raw": "15801 SHORT CLASSIC",
+   "kind": "room"
+  },
+  "R5-3-2": {
+   "items": [
+    {
+     "code": "15802",
+     "note": "SHORT BUTTON"
+    },
+    {
+     "code": "AS2105",
+     "note": "Nano Classic Slipper"
+    }
+   ],
+   "raw": "15802 / SHORT BUTTON / AS2105 Nano Classic Slipper",
+   "kind": "room"
+  },
+  "R6-1-1": {
+   "items": [
+    {
+     "code": "EA4044",
+     "note": "Brayde Core"
+    },
+    {
+     "code": "EA4047",
+     "note": "Valder"
+    },
+    {
+     "code": "EA4045",
+     "note": "Brayde Cozy"
+    }
+   ],
+   "raw": "EA4044-Brayde Core / EA4047-Valder / EA4045-Brayde Cozy",
+   "kind": "room"
+  },
+  "R6-1-2": {
+   "items": [
+    {
+     "code": "AS3043",
+     "note": "NATALIA"
+    }
+   ],
+   "raw": "AS3043 NATALIA",
+   "kind": "room"
+  },
+  "R6-1-3": {
+   "items": [
+    {
+     "code": "AS4003",
+     "note": "SARAH"
+    },
+    {
+     "code": "AS4011",
+     "note": "Velair"
+    }
+   ],
+   "raw": "AS4003 SARAH / / AS4011-Velair",
+   "kind": "room"
+  },
+  "R6-1-4": {
+   "items": [
+    {
+     "code": "UR12811",
+     "note": "Urban Classic Short II"
+    },
+    {
+     "code": "UR3008",
+     "note": "SHORT BOW"
+    }
+   ],
+   "raw": "UR12811-Urban Classic Short II / UR3008 SHORT BOW",
+   "kind": "room"
+  },
+  "R6-1-5": {
+   "items": [
+    {
+     "code": "UR12711",
+     "note": "Urban Classic Mini II"
+    },
+    {
+     "code": "UR11737",
+     "note": "MINI BOW"
+    }
+   ],
+   "raw": "UR12711-Urban Classic Mini II / UR11737 MINI BOW",
+   "kind": "room"
+  },
+  "R6-2-1": {
+   "items": [
+    {
+     "code": "15702",
+     "note": "MINI BUTTON"
+    }
+   ],
+   "raw": "15702 / MINI BUTTON",
+   "kind": "room"
+  },
+  "R6-2-2": {
+   "items": [],
+   "raw": "",
+   "kind": "room"
+  },
+  "R6-2-3": {
+   "items": [
+    {
+     "code": "AS2053",
+     "note": "Ventus"
+    }
+   ],
+   "raw": "AS2053 / Ventus",
+   "kind": "room"
+  },
+  "R6-2-4": {
+   "items": [],
+   "raw": "",
+   "kind": "room"
+  },
+  "R6-2-5": {
+   "items": [
+    {
+     "code": "AS3083",
+     "note": "PARKYR"
+    },
+    {
+     "code": "AS3083M",
+     "note": "PARKER MEN"
+    }
+   ],
+   "raw": "AS3083 PARKYR / / AS3083M / PARKER MEN",
+   "kind": "room"
+  },
+  "R6-3-1": {
+   "items": [
+    {
+     "code": "AS6002",
+     "note": "CANDICE"
+    },
+    {
+     "code": "521029",
+     "note": "MINA"
+    },
+    {
+     "code": "AS4011",
+     "note": "VELAIR"
+    }
+   ],
+   "raw": "AS6002 CANDICE / 521029 MINA / AS4011 VELAIR",
+   "kind": "room"
+  },
+  "R6-3-2": {
+   "items": [
+    {
+     "code": "AS2142",
+     "note": "MORA PLF"
+    },
+    {
+     "code": "AS2102",
+     "note": "ADRIAN"
+    }
+   ],
+   "raw": "AS2142 / MORA PLF / / AS2102 ADRIAN",
+   "kind": "room"
+  },
+  "R6-3-3": {
+   "items": [
+    {
+     "code": "AS3091",
+     "note": "SAMIR"
+    },
+    {
+     "code": "AS3082",
+     "note": "OATHA"
+    }
+   ],
+   "raw": "AS3091 / SAMIR / / AS3082 OATHA",
+   "kind": "room"
+  },
+  "R6-3-4": {
+   "items": [
+    {
+     "code": "AS2081",
+     "note": "Clarrie"
+    }
+   ],
+   "raw": "AS2081 / Clarrie",
+   "kind": "room"
+  },
+  "R6-3-5": {
+   "items": [
+    {
+     "code": "AS2056",
+     "note": "VALEN"
+    },
+    {
+     "code": "AS2056M",
+     "note": "VALEN MEN"
+    }
+   ],
+   "raw": "AS2056 VALEN / / AS2056M / VALEN MEN",
+   "kind": "room"
+  },
+  "S01": {
+   "items": [
+    {
+     "code": "EA7052",
+     "note": "Linda"
+    },
+    {
+     "code": "EA7094",
+     "note": "Suvel"
+    }
+   ],
+   "raw": "EA7052 Linda EA7094 Suvel",
+   "kind": "store",
+   "pos": "850,7"
+  },
+  "S02": {
+   "items": [
+    {
+     "code": "EA7049",
+     "note": "Everly"
+    },
+    {
+     "code": "EA7037",
+     "note": "Fiona"
+    }
+   ],
+   "raw": "EA7049 Everly / EA7037 Fiona",
+   "kind": "store",
+   "pos": "737,6"
+  },
+  "S03": {
+   "items": [
+    {
+     "code": "EA7100",
+     "note": "Isola"
+    }
+   ],
+   "raw": "Ea7100 Isola",
+   "kind": "store",
+   "pos": "26,10"
+  },
+  "S04": {
+   "items": [
+    {
+     "code": "EA7096",
+     "note": "Niko"
+    }
+   ],
+   "raw": "Ea7096 Niko",
+   "kind": "store",
+   "pos": "417,1"
+  },
+  "S05": {
+   "items": [
+    {
+     "code": "EA7089",
+     "note": "HAZORA"
+    }
+   ],
+   "raw": "EA7089 HAZORA",
+   "kind": "store",
+   "pos": "281,1"
+  },
+  "S06": {
+   "items": [
+    {
+     "code": "EA7100",
+     "note": "Isola(sn)"
+    }
+   ],
+   "raw": "Ea7100 Isola(sn)",
+   "kind": "store",
+   "pos": "-8,14"
+  },
+  "S07-D": {
+   "items": [
+    {
+     "code": "EA5063",
+     "note": "Hazco"
+    }
+   ],
+   "raw": "EA5063 Hazco",
+   "kind": "store",
+   "pos": "453,410"
+  },
+  "S07-U": {
+   "items": [
+    {
+     "code": "EA7035",
+     "note": "Mick / (DB/BLKR)"
+    }
+   ],
+   "raw": "EA7035 Mick / (DB/BLKR)",
+   "kind": "store",
+   "pos": "453,410"
+  },
+  "S08": {
+   "items": [
+    {
+     "code": "EA7088",
+     "note": "Mounish"
+    },
+    {
+     "code": "EA7099",
+     "note": "HOLIA"
+    },
+    {
+     "code": "EA7098",
+     "note": "COVA"
+    }
+   ],
+   "raw": "EA7088 Mounish / EA7099 HOLIA / EA7098 COVA",
+   "kind": "store",
+   "pos": "418,14"
+  },
+  "S09": {
+   "items": [
+    {
+     "code": "EA7088",
+     "note": "Mounish"
+    }
+   ],
+   "raw": "EA7088 Mounish",
+   "kind": "store",
+   "pos": "279,14"
+  },
+  "S10": {
+   "items": [
+    {
+     "code": "EA7070",
+     "note": "Bolita"
+    },
+    {
+     "code": "EA7051",
+     "note": "mia"
+    }
+   ],
+   "raw": "EA 7070 Bolita / EA7051 mia",
+   "kind": "store",
+   "pos": "740,14"
+  },
+  "S11": {
+   "items": [
+    {
+     "code": "15545",
+     "note": "Homey Slipper"
+    }
+   ],
+   "raw": "15545 Homey Slipper",
+   "kind": "store",
+   "pos": "127,5"
+  },
+  "S12": {
+   "items": [
+    {
+     "code": "AS2079",
+     "note": "Homey Special (DP/GG)"
+    }
+   ],
+   "raw": "AS2079 Homey Special (DP/GG)",
+   "kind": "store",
+   "pos": "-7,11"
+  },
+  "S13": {
+   "items": [
+    {
+     "code": "",
+     "note": "CHAIR"
+    },
+    {
+     "code": "TA2020",
+     "note": "Baby walking shoes"
+    },
+    {
+     "code": "AS3009",
+     "note": "BABY ERIN"
+    },
+    {
+     "code": "TAZ072",
+     "note": "towel"
+    },
+    {
+     "code": "EAA048",
+     "note": "MERRA GLOVES"
+    },
+    {
+     "code": "EAA033",
+     "note": "FINGERLESS"
+    },
+    {
+     "code": "EAA016",
+     "note": "Ewe Gloves"
+    },
+    {
+     "code": "BA1022",
+     "note": "hat / kangaroo toys"
+    }
+   ],
+   "raw": "CHAIR / TA2020 Baby walking shoes / AS3009 BABY ERIN / TAZ072 towel / EAA048 MERRA GLOVES / EAA033 FINGERLESS / EAA016 Ewe Gloves / BA1022 hat / kangaroo toys",
+   "kind": "store",
+   "pos": "683,8"
+  },
+  "S17": {
+   "items": [
+    {
+     "code": "EA7098",
+     "note": ""
+    },
+    {
+     "code": "EA7034",
+     "note": ""
+    },
+    {
+     "code": "EA7088",
+     "note": ""
+    },
+    {
+     "code": "AS5035",
+     "note": ""
+    }
+   ],
+   "raw": "EA7098 / Ea7034 / Ea7088 / As5035",
+   "kind": "store",
+   "pos": "329,130"
+  },
+  "S14": {
+   "items": [
+    {
+     "code": "2051",
+     "note": "Muffin Special"
+    }
+   ],
+   "raw": "2051 Muffin Special",
+   "kind": "store",
+   "pos": "-10,360"
+  },
+  "S15": {
+   "items": [
+    {
+     "code": "EA8042",
+     "note": "CHLOEN COAT"
+    }
+   ],
+   "raw": "EA8042 CHLOEN COAT",
+   "kind": "store",
+   "pos": "828,245"
+  },
+  "S16-D": {
+   "items": [
+    {
+     "code": "UR8002",
+     "note": "wool plaid"
+    },
+    {
+     "code": "UR8006",
+     "note": "Oatumn"
+    },
+    {
+     "code": "UR8007",
+     "note": "Fedora"
+    },
+    {
+     "code": "UR8006",
+     "note": "Zoe"
+    },
+    {
+     "code": "AS8005",
+     "note": "Solara"
+    },
+    {
+     "code": "AS8013",
+     "note": "VELIN"
+    },
+    {
+     "code": "UR8010",
+     "note": "HUGRA SHAWL"
+    },
+    {
+     "code": "AS8003",
+     "note": "Snovia"
+    },
+    {
+     "code": "AS8009",
+     "note": "Fealara"
+    }
+   ],
+   "raw": "UR8002 wool plaid , UR8006 Oatumn, UR8007 Fedora , / UR8006 Zoe / AS8005 Solara / AS8013 VELIN / UR8010 HUGRA SHAWL / AS8003 Snovia / AS8009 Fealara",
+   "kind": "store",
+   "pos": "243,238"
+  },
+  "S16-U": {
+   "items": [
+    {
+     "code": "ASA017",
+     "note": "PATCHWALK"
+    },
+    {
+     "code": "ASA018",
+     "note": "THEO"
+    },
+    {
+     "code": "ASA019",
+     "note": "STACE"
+    },
+    {
+     "code": "ASA059",
+     "note": "GANIS"
+    }
+   ],
+   "raw": "ASA017 PATCHWALK / ASA018 THEO / ASA019 STACE / ASA059 GANIS",
+   "kind": "store",
+   "pos": "243,238"
+  },
+  "S18-D": {
+   "items": [
+    {
+     "code": "ASA035",
+     "note": "Lennon"
+    },
+    {
+     "code": "ASZ018",
+     "note": "Puni Glove"
+    },
+    {
+     "code": "EAA010",
+     "note": "Stacey"
+    },
+    {
+     "code": "ASZ046",
+     "note": "Nuttoa Glove"
+    },
+    {
+     "code": "ASA051",
+     "note": "Palra"
+    },
+    {
+     "code": "ASZ054",
+     "note": "MERRA"
+    },
+    {
+     "code": "ASA060",
+     "note": "Norya"
+    }
+   ],
+   "raw": "ASA035 Lennon / ASZ018 Puni Glove / EAA010 Stacey / ASZ046 Nuttoa Glove / ASA051 Palra / ASZ054 MERRA / ASA060 Norya",
+   "kind": "store",
+   "pos": "405,240"
+  },
+  "S18-U": {
+   "items": [
+    {
+     "code": "URA006",
+     "note": "Taffie Beanie"
+    },
+    {
+     "code": "ASA050",
+     "note": "Solin"
+    },
+    {
+     "code": "EAA019",
+     "note": "Snell"
+    },
+    {
+     "code": "ASA061",
+     "note": "SONO GLOVES"
+    },
+    {
+     "code": "ASA059",
+     "note": "Ganis Beanie"
+    }
+   ],
+   "raw": "URA006 Taffie Beanie / ASA050 Solin / EAA019 Snell / ASA061 SONO GLOVES / ASA059-Ganis Beanie",
+   "kind": "store",
+   "pos": "405,240"
+  },
+  "S19": {
+   "items": [
+    {
+     "code": "",
+     "note": "CHAIR / STATIONARY"
+    }
+   ],
+   "raw": "CHAIR / STATIONARY",
+   "kind": "store",
+   "pos": "258,16"
+  },
+  "S20-D": {
+   "items": [
+    {
+     "code": "EA7035",
+     "note": "Mick(DB/BLK)"
+    }
+   ],
+   "raw": "EA7035 Mick(DB/BLK)",
+   "kind": "store",
+   "pos": "696,316"
+  },
+  "S20-U": {
+   "items": [
+    {
+     "code": "EA7035",
+     "note": "Mick / (WH/CAR)"
+    }
+   ],
+   "raw": "EA7035 Mick / (WH/CAR)",
+   "kind": "store",
+   "pos": "696,316"
+  },
+  "S21": {
+   "items": [
+    {
+     "code": "AS2089",
+     "note": "Rilee"
+    },
+    {
+     "code": "AS2089M",
+     "note": "Men Size"
+    }
+   ],
+   "raw": "AS2089 Rilee / AS2089M Men Size",
+   "kind": "store",
+   "pos": "856,297"
+  },
+  "S22": {
+   "items": [
+    {
+     "code": "EA7047",
+     "note": "BLAKE"
+    },
+    {
+     "code": "EA7084",
+     "note": "PANSY"
+    }
+   ],
+   "raw": "EA7047-BLAKE / EA7084 PANSY",
+   "kind": "store",
+   "pos": "849,8"
+  },
+  "S23": {
+   "items": [
+    {
+     "code": "AS2036",
+     "note": "Cruz (CHOC)"
+    }
+   ],
+   "raw": "AS2036 Cruz (CHOC)",
+   "kind": "store",
+   "pos": "964,158"
+  },
+  "S24": {
+   "items": [
+    {
+     "code": "AS2036",
+     "note": "Cruz (CN)"
+    }
+   ],
+   "raw": "AS2036 Cruz (CN)",
+   "kind": "store",
+   "pos": "964,95"
+  },
+  "S25": {
+   "items": [
+    {
+     "code": "EA5048",
+     "note": "Mason (CN/SN/CHOC)"
+    }
+   ],
+   "raw": "EA5048 Mason (CN/SN/CHOC)",
+   "kind": "store",
+   "pos": "834,95"
+  },
+  "S26": {
+   "items": [
+    {
+     "code": "EA5048",
+     "note": "Mason (Cari)"
+    },
+    {
+     "code": "EM5048M",
+     "note": "Men"
+    }
+   ],
+   "raw": "EA5048 Mason (Cari) / EM5048M Men",
+   "kind": "store",
+   "pos": "835,159"
+  },
+  "S27": {
+   "items": [
+    {
+     "code": "AS2036",
+     "note": "Cruz (BLK) / 2*choc 44"
+    }
+   ],
+   "raw": "AS2036 Cruz (BLK) / 2*choc 44",
+   "kind": "store",
+   "pos": "964,229"
+  },
+  "S28": {
+   "items": [
+    {
+     "code": "AS2036",
+     "note": "Cruz (GREY)"
+    }
+   ],
+   "raw": "AS2036 Cruz (GREY)",
+   "kind": "store",
+   "pos": "965,293"
+  },
+  "S29": {
+   "items": [
+    {
+     "code": "",
+     "note": "COUNTER / keyring and earmuuff"
+    }
+   ],
+   "raw": "COUNTER / keyring and earmuuff",
+   "kind": "store",
+   "pos": "416,171"
+  },
+  "S30": {
+   "items": [
+    {
+     "code": "EA7034",
+     "note": "Bera"
+    }
+   ],
+   "raw": "EA7034 Bera",
+   "kind": "store",
+   "pos": "499,74"
+  },
+  "S31": {
+   "items": [
+    {
+     "code": "AS7029",
+     "note": "SOMIN"
+    },
+    {
+     "code": "EA7117",
+     "note": "ROVELLE STUD"
+    }
+   ],
+   "raw": "AS7029 SOMIN / EA7117 ROVELLE STUD",
+   "kind": "store",
+   "pos": "502,25"
+  },
+  "S32": {
+   "items": [
+    {
+     "code": "EA1015",
+     "note": "Frida"
+    }
+   ],
+   "raw": "EA1015 Frida",
+   "kind": "store",
+   "pos": "369,74"
+  },
+  "S33": {
+   "items": [
+    {
+     "code": "EA1023",
+     "note": "Monty"
+    }
+   ],
+   "raw": "EA1023 Monty",
+   "kind": "store",
+   "pos": "370,27"
+  },
+  "S40": {
+   "items": [
+    {
+     "code": "15564",
+     "note": ""
+    }
+   ],
+   "raw": "15564",
+   "kind": "store",
+   "pos": "-12,222"
+  },
+  "S34": {
+   "items": [
+    {
+     "code": "",
+     "note": "Sweaters / Under sweaterts are c"
+    },
+    {
+     "code": "AS8011",
+     "note": ""
+    },
+    {
+     "code": "AS8003",
+     "note": ""
+    }
+   ],
+   "raw": "Sweaters / Under sweaterts are c AS8011 & AS8003",
+   "kind": "store",
+   "pos": "111,184"
+  },
+  "S39": {
+   "items": [
+    {
+     "code": "15564",
+     "note": ""
+    }
+   ],
+   "raw": "15564",
+   "kind": "store",
+   "pos": "-16,158"
+  },
+  "S35": {
+   "items": [
+    {
+     "code": "AS2079",
+     "note": "Homey Special (BR/SN)"
+    }
+   ],
+   "raw": "AS2079 Homey Special (BR/SN)",
+   "kind": "store",
+   "pos": "-13,33"
+  },
+  "S38": {
+   "items": [
+    {
+     "code": "15564",
+     "note": ""
+    }
+   ],
+   "raw": "15564",
+   "kind": "store",
+   "pos": "-16,97"
+  },
+  "S36": {
+   "items": [
+    {
+     "code": "15564",
+     "note": "Muffin"
+    }
+   ],
+   "raw": "15564 Muffin",
+   "kind": "store",
+   "pos": "126,106"
+  },
+  "S37": {
+   "items": [
+    {
+     "code": "EA7050",
+     "note": "JIANNA"
+    },
+    {
+     "code": "AS5024",
+     "note": "MARVEN"
+    }
+   ],
+   "raw": "EA7050 JIANNA / AS5024 MARVEN",
+   "kind": "store",
+   "pos": "127,17"
+  }
+ }
 };

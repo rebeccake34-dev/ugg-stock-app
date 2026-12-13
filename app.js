@@ -213,6 +213,7 @@
       (seed.laybys || []).forEach((l) => { const k = 'laybys/' + l.id; if (!store[k]) { const c = Object.assign({}, l); delete c.id; store[k] = c; } });
       store.__seed = { version: seed.version, layout: JSON.stringify(seed.layout || null) };
     }
+    if (seed.wordBase && !store['meta/wordbase']) store['meta/wordbase'] = { at: seed.generated || '', entries: seed.wordBase };
     const subs = new Set();
     const persist = () => {
       try { localStorage.setItem(KEY, JSON.stringify(store)); }
@@ -394,9 +395,9 @@
   const routes = {
     today: viewToday, overview: viewStock, layby: viewLayby, laybyEdit: viewLaybyEdit, laybyBulk: viewLaybyBulk, search: viewSearch, map: viewMap, loc: viewLoc, count: viewCount, countReport: viewCountReport,
     returns: viewReturns, stock: viewStockHub, more: viewMore, log: viewLog, import: viewImport, product: viewProduct,
-    shelf: viewShelf, tidy: viewTidy, docs: viewDocs, bulk: viewBulk, notes: viewNotes,
+    shelf: viewShelf, tidy: viewTidy, docs: viewDocs, bulk: viewBulk, notes: viewNotes, wordImport: viewWordImport,
   };
-  const GROUP = { notes: 'today', bulk: 'map', loc: 'map', shelf: 'map', tidy: 'map', countReport: 'count', overview: 'stock', returns: 'stock', laybyEdit: 'layby', laybyBulk: 'layby', import: 'stock', docs: 'stock', log: 'more', product: 'search' };
+  const GROUP = { notes: 'today', bulk: 'map', loc: 'map', shelf: 'map', tidy: 'map', countReport: 'count', overview: 'stock', wordImport: 'more', returns: 'stock', laybyEdit: 'layby', laybyBulk: 'layby', import: 'stock', docs: 'stock', log: 'more', product: 'search' };
   let rootOrigin = null;   // the tab screen the current drill-down started from
   const PARENT = { laybyEdit: 'layby', laybyBulk: 'layby', countReport: 'count' };
   function navigate(r, push = true) {
@@ -1190,6 +1191,7 @@
       case 'stock-undo': return `撤销「${d.source}」（${d.n} 款）`;
       case 'move': return `${moveMeta(d.kind).zh}：${d.code ? d.code + ' ' : ''}${d.source}，${d.n} 款 ${d.total} 件`;
       case 'note-add': return `新便签：${d.text}`;
+      case 'wordimport': return `导入货位 Word：更新了 ${d.n} 个货位`;
       case 'sync': return `从${d.from}同步（${fmtTime(d.at)} 导出）`;
       case 'layby': return `登记 layby：${d.name} 等 ${d.code}`;
       case 'layby-edit': return `修改 layby：${d.name}（${d.code}）`;
@@ -1220,6 +1222,213 @@
   }
 
   // ---------------------------------------------------------------- more
+  // ---------------------------------------------------------------- import the Word location sheets
+  const WI_CODE = /(?<![A-Za-z0-9])([A-Za-z]{0,3})\s?(\d{3,7})([A-Za-z]?)(?![0-9])/g;
+  const wiClean = (s) => String(s || '').replace(/’/g, "'").replace(/\s+/g, ' ').trim().replace(/^[ /\-,&]+|[ /\-,&]+$/g, '');
+  function wiItems(text) {
+    text = String(text || '').replace(/\/\//g, ' / ');
+    const ms = [...text.matchAll(WI_CODE)], out = [];
+    const lead = ms.length ? wiClean(text.slice(0, ms[0].index)) : wiClean(text);
+    ms.forEach((m, i) => {
+      const letters = m[1].toUpperCase(), digits = m[2]; let suf = m[3].toUpperCase();
+      if (!letters && digits.length < 4) return;
+      let end = m.index + m[0].length;
+      if (suf && /[A-Za-z]/.test(text.charAt(end))) { suf = ''; end -= 1; }
+      const stop = i + 1 < ms.length ? ms[i + 1].index : text.length;
+      out.push({ code: letters + digits + suf, note: wiClean(text.slice(end, stop)) });
+    });
+    if (lead) out.unshift({ code: '', note: lead });
+    return out;
+  }
+  async function wiDocXml(file) {
+    const buf = await file.arrayBuffer(), u8 = new Uint8Array(buf), dv = new DataView(buf);
+    let eocd = -1;
+    for (let i = u8.length - 22; i >= 0; i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) throw new Error('不是 Word 文件');
+    const n = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true);
+    for (let k = 0; k < n; k++) {
+      const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
+      const name = new TextDecoder().decode(u8.slice(p + 46, p + 46 + nl));
+      if (name === 'word/document.xml') {
+        const start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true), data = u8.slice(start, start + csize);
+        if (method === 0) return new TextDecoder().decode(data);
+        if (typeof DecompressionStream === 'undefined') throw new Error('这个浏览器读不了 Word 文件，请换 Chrome / Safari 新版本');
+        return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+      }
+      p += 46 + nl + el + cl;
+    }
+    throw new Error('Word 里没找到正文');
+  }
+  const WNS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  function wiRoom(xml) {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    const body = doc.getElementsByTagNameNS(WNS, 'body')[0];
+    const kids = (el, ln) => [...el.children].filter((c) => c.namespaceURI === WNS && c.localName === ln);
+    const out = {};
+    kids(body, 'tbl').forEach((tbl, ti) => {
+      const rows = kids(tbl, 'tr'), above = {};
+      rows.forEach((tr, r) => {
+        let c = 0;
+        kids(tr, 'tc').forEach((tc) => {
+          const pr = kids(tc, 'tcPr')[0], gs = pr && kids(pr, 'gridSpan')[0], vm = pr && kids(pr, 'vMerge')[0];
+          const span = gs ? parseInt(gs.getAttributeNS(WNS, 'val') || gs.getAttribute('w:val'), 10) || 1 : 1;
+          const vv = vm ? (vm.getAttributeNS(WNS, 'val') || vm.getAttribute('w:val') || 'continue') : '';
+          if (vm && vv !== 'restart' && above[c]) { c += span; return; }
+          const text = kids(tc, 'p').map((p) => [...p.getElementsByTagNameNS(WNS, '*')].map((x) => x.localName === 't' ? x.textContent : (x.localName === 'tab' ? '\t' : (x.localName === 'br' ? '\n' : ''))).join('')).join('\n').replace(/\n/g, ' / ');
+          const id = `R${ti + 1}-${r + 1}-${c + 1}`;
+          out[id] = { items: wiItems(text), raw: wiClean(text), kind: 'room' };
+          for (let k = 0; k < span; k++) above[c + k] = id;
+          c += span;
+        });
+      });
+    });
+    return out;
+  }
+  function wiStore(xml) {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    const MC = 'http://schemas.openxmlformats.org/markup-compatibility/2006', WP = 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing', WPS = 'http://schemas.microsoft.com/office/word/2010/wordprocessingShape';
+    const boxes = [];
+    [...doc.getElementsByTagNameNS(MC, 'Choice')].forEach((ch) => {
+      const a = ch.getElementsByTagNameNS(WP, 'anchor')[0]; if (!a) return;
+      const off = (n) => { const e = a.getElementsByTagNameNS(WP, n)[0], o = e && e.getElementsByTagNameNS(WP, 'posOffset')[0]; return o ? Math.round(parseInt(o.textContent, 10) / 9525) : 0; };
+      const paras = [];
+      [...ch.getElementsByTagNameNS(WPS, 'txbx')].forEach((tb) => [...tb.getElementsByTagNameNS(WNS, 'p')].forEach((p) => {
+        let buf = '';
+        [...p.getElementsByTagNameNS(WNS, '*')].forEach((x) => {
+          if (x.localName === 't') { const piece = x.textContent; if (buf && /[A-Za-z]$/.test(buf) && /^[A-Za-z]{1,3}\s?\d{3}/.test(piece)) buf += ' / '; buf += piece; }
+          else if (x.localName === 'br' || x.localName === 'tab') buf += ' / ';
+        });
+        paras.push(buf);
+      }));
+      const text = paras.filter((p) => p.trim()).join(' / ');
+      if (!wiClean(text)) return;
+      boxes.push({ text, pos: off('positionH') + ',' + off('positionV') });
+    });
+    return boxes.map((b) => {
+      const parts = b.text.split(/(Down cabinet:|Upper cabinet:)/), segs = [];
+      if (parts.length > 1) {
+        const lead = wiClean(parts[0]); if (lead) segs.push(['', lead]);
+        for (let i = 1; i < parts.length; i += 2) segs.push([parts[i].startsWith('Down') ? '-D' : '-U', parts[i + 1]]);
+      } else segs.push(['', b.text]);
+      return { pos: b.pos, segs: segs.map(([sfx, t]) => ({ sfx, items: wiItems(t), raw: wiClean(t) })) };
+    });
+  }
+  const wiKey = (it) => it.code || ('~' + it.note);
+  const wiUnit = (id) => id.replace(/-[DU]$/, '');
+  // same code listed twice in one place (e.g. two colours) gets #1, #2 so they are not mixed up
+  function wiUk(list) { const c = {}; return list.map((x) => { const k = wiKey(x); c[k] = (c[k] || 0) + 1; return k + '#' + c[k]; }); }
+  function wiDiff(base, nw) {
+    const bu = wiUk(base), nu = wiUk(nw), bk = {}, nk = {};
+    base.forEach((x, i) => { bk[bu[i]] = x; }); nw.forEach((x, i) => { nk[nu[i]] = x; });
+    return {
+      add: nw.filter((x, i) => !bk[nu[i]]).map((x) => Object.assign({}, x, { uk: nu[nw.indexOf(x)] })),
+      rem: base.filter((x, i) => !nk[bu[i]]).map((x) => Object.assign({}, x, { uk: bu[base.indexOf(x)] })),
+      chg: nw.map((x, i) => ({ x, i })).filter(({ x, i }) => bk[nu[i]] && (bk[nu[i]].note || '') !== (x.note || '')).map(({ x, i }) => ({ from: bk[nu[i]], to: Object.assign({}, x, { uk: nu[i] }) })),
+    };
+  }
+  // match every box of the new store sheet to a store unit we already have (position first, then what is inside)
+  function wiMatchStore(boxes, base) {
+    const units = {};
+    Object.entries(base).filter(([, v]) => v.kind === 'store').forEach(([id, v]) => { const u = wiUnit(id); (units[u] = units[u] || { pos: v.pos, keys: new Set(), items: {} }); units[u].items[id] = v; (v.items || []).forEach((x) => units[u].keys.add(wiKey(x))); });
+    const used = new Set(), res = [];
+    const keysOf = (b) => new Set(b.segs.flatMap((s) => s.items.map(wiKey)));
+    boxes.forEach((b, i) => {
+      const ks = keysOf(b); let best = null, bs = 0;
+      Object.entries(units).forEach(([u, v]) => {
+        if (used.has(u)) return;
+        const inter = [...ks].filter((k) => v.keys.has(k)).length, uni = new Set([...ks, ...v.keys]).size;
+        let s = uni ? inter / uni : 0; if (v.pos && v.pos === b.pos && (s > 0 || !ks.size)) s += 1;
+        if (s > bs) { bs = s; best = u; }
+      });
+      if (best && bs >= 0.5) { used.add(best); res[i] = best; }
+    });
+    return res;
+  }
+  let wiState = null;
+  async function wiBuild(roomFile, storeFile) {
+    const baseDoc = await db.doc('meta/wordbase').get();
+    const base = baseDoc.exists ? JSON.parse(JSON.stringify(baseDoc.data())).entries || {} : JSON.parse(JSON.stringify(window.WORD_BASE || (window.SEED_DATA || {}).wordBase || {}));
+    const hasBase = (id) => !!base[id];
+    const changes = [], newBase = Object.assign({}, base), notes = [];
+    const cur = (id) => S.locations.find((l) => l.id === id);
+    const consider = (id, nw, extra) => {
+      const l = cur(id), b = base[id];
+      const from = b ? b.items : (l ? l.items.map((x) => ({ code: x.code, note: x.note || '' })) : []);
+      const d = wiDiff(from, nw.items);
+      if (d.add.length || d.rem.length || d.chg.length || (!l && extra && extra.create)) changes.push(Object.assign({ id, l, delta: !!b, raw: nw.raw, items: nw.items }, d, extra || {}));
+      newBase[id] = Object.assign({ items: nw.items, raw: nw.raw, kind: nw.kind }, nw.pos ? { pos: nw.pos } : {});
+    };
+    if (roomFile) {
+      const room = wiRoom(await wiDocXml(roomFile));
+      Object.entries(room).forEach(([id, v]) => { if (cur(id)) consider(id, v); else if (v.items.length) notes.push(`仓库格子 ${id} 在软件里不存在（${v.raw}），已跳过——到地图里加这个格子后重新导入`); });
+    }
+    if (storeFile) {
+      const boxes = wiStore(await wiDocXml(storeFile));
+      const baseForMatch = Object.keys(base).some((k) => base[k].kind === 'store') ? base : (() => { const o = {}; S.locations.filter((l) => l.area === 'store').forEach((l) => { o[l.id] = { kind: 'store', items: l.items.map((x) => ({ code: x.code, note: x.note || '' })) }; }); return o; })();
+      const match = wiMatchStore(boxes, baseForMatch);
+      let nextN = Math.max(0, ...S.locations.filter((l) => l.area === 'store').map((l) => parseInt(l.unit.slice(1), 10) || 0));
+      boxes.forEach((b, i) => {
+        let u = match[i], created = false;
+        if (!u) { nextN += 1; u = 'S' + String(nextN).padStart(2, '0'); created = true; }
+        b.segs.forEach((s) => {
+          const id = u + s.sfx;
+          const nw = { items: s.items, raw: s.raw, kind: 'store', pos: b.pos };
+          if (created) { changes.push({ id, l: null, delta: false, raw: s.raw, items: s.items, add: s.items, rem: [], chg: [], create: true, unit: u, sub: s.sfx === '-D' ? '下柜' : s.sfx === '-U' ? '上柜' : '' }); newBase[id] = nw; }
+          else if (!cur(id)) { changes.push({ id, l: null, delta: false, raw: s.raw, items: s.items, add: s.items, rem: [], chg: [], create: true, unit: u, sub: s.sfx === '-D' ? '下柜' : s.sfx === '-U' ? '上柜' : '' }); newBase[id] = nw; }
+          else consider(id, nw);
+        });
+      });
+    }
+    wiState = { changes, newBase, notes, sel: {} };
+    changes.forEach((c, i) => { wiState.sel[i] = { add: true, rem: c.delta, chg: true }; });
+  }
+  const wiName = (c) => c.l ? locLabel(c.l) : (c.create ? '新展位 ' + c.unit + (c.sub ? ' ' + c.sub : '') : c.id);
+  const wiChip = (x) => `<span class="code">${esc(x.code || '')}</span>${x.note ? ' <span class="muted">' + esc(x.note) + '</span>' : ''}`;
+  function viewWordImport() {
+    const st = wiState;
+    view(`${backLink()}<h1>导入货位 Word</h1>
+      <div class="card stack">
+        <div class="small muted">选你更新过的两份 Word（可以只选一份）。软件会和上一次导入的内容对比，只列出<b>改动</b>，你勾选确认后才会应用；你在软件里手动加的款不会被乱删。</div>
+        <label class="field">仓库（STOREROOM_LOCATION.docx）<input type="file" id="wiRoom" accept=".docx"></label>
+        <label class="field">店面（STORE_STOCK_LOCATION.docx）<input type="file" id="wiStore" accept=".docx"></label>
+        <button class="btn primary" id="wiGo">🔎 对比改动</button><div class="small" id="wiMsg"></div></div>
+      ${st ? (st.changes.length ? `<h2>${st.changes.length} 处有改动</h2>
+        ${st.changes.map((c, i) => `<div class="card small"><b>${esc(wiName(c))}</b>${c.delta ? '' : ' <span class="muted">（第一次对比，是和软件里现在的内容比）</span>'}
+          ${c.add.length ? `<label class="row" style="align-items:flex-start"><input type="checkbox" data-i="${i}" data-k="add" style="width:auto" ${st.sel[i].add ? 'checked' : ''}><span>➕ 新增：${c.add.map(wiChip).join('、')}</span></label>` : ''}
+          ${c.rem.length ? `<label class="row" style="align-items:flex-start"><input type="checkbox" data-i="${i}" data-k="rem" style="width:auto" ${st.sel[i].rem ? 'checked' : ''}><span>➖ 删除：${c.rem.map(wiChip).join('、')}</span></label>` : ''}
+          ${c.chg.length ? `<label class="row" style="align-items:flex-start"><input type="checkbox" data-i="${i}" data-k="chg" style="width:auto" ${st.sel[i].chg ? 'checked' : ''}><span>✏️ 备注改了：${c.chg.map((x) => esc(x.from.code || '') + ' ' + esc(x.from.note) + ' → ' + esc(x.to.note)).join('；')}</span></label>` : ''}</div>`).join('')}
+        <button class="btn primary block" id="wiApply">✔ 应用勾选的改动</button>` : '<div class="empty-state">和上次相比没有改动 🎉</div>') : ''}
+      ${st && st.notes.length ? `<div class="card small">${st.notes.map(esc).join('<br>')}</div>` : ''}`);
+    $('#wiGo').onclick = async () => {
+      const rf = $('#wiRoom').files[0], sf = $('#wiStore').files[0];
+      if (!rf && !sf) { $('#wiMsg').textContent = '请至少选一份 Word'; return; }
+      $('#wiMsg').textContent = '正在读取…';
+      try { await wiBuild(rf, sf); render(false); } catch (e) { console.error(e); $('#wiMsg').textContent = '读取失败：' + (e.message || e); }
+    };
+    $$('[data-k]').forEach((cb) => cb.onchange = () => { wiState.sel[+cb.dataset.i][cb.dataset.k] = cb.checked; });
+    if ($('#wiApply')) $('#wiApply').onclick = async () => {
+      if (!await ensureStaff()) return;
+      let n = 0;
+      wiState.changes.forEach((c, i) => {
+        const sel = wiState.sel[i];
+        if (c.create) {
+          const nn = parseInt(c.unit.slice(1), 10) || 0;
+          const l = { id: c.id, area: 'store', unit: c.unit, sub: c.sub, raw: c.raw, items: c.items.map((x) => ({ code: x.code, note: x.note })), order: 6000 + nn };
+          S.locations.push(l); putLoc(l); n++;
+          if (!(S.layout.store || {})[c.unit]) { S.layout.store = Object.assign({}, S.layout.store, { [c.unit]: [20, 20, 150, 100] }); putLayout(); }
+          return;
+        }
+        const l = c.l; let items = l.items.map((x) => Object.assign({}, x));
+        if (sel.rem) { const rk = new Set(c.rem.map((x) => x.uk)), cu = wiUk(items); items = items.filter((x, j) => !rk.has(cu[j])); }
+        if (sel.chg) { const cu = wiUk(items); c.chg.forEach((x) => { const j = cu.indexOf(x.to.uk); if (j >= 0) items[j].note = x.to.note; }); }
+        if (sel.add) c.add.forEach((x) => { if (!wiUk(items).includes(x.uk)) items.push({ code: x.code, note: x.note }); });
+        if (JSON.stringify(items) !== JSON.stringify(l.items)) { l.items = items; l.raw = c.raw; putLoc(l); n++; }
+      });
+      write('meta/wordbase', () => db.doc('meta/wordbase').set({ at: nowISO(), entries: wiState.newBase }));
+      addLog('wordimport', { n });
+      rebuildIndex(); wiState = null; toast(`已更新 ${n} 个货位`); render(false);
+    };
+  }
   function viewMore() {
     view(`<h1>更多</h1>
       <div class="card stack">
@@ -1230,6 +1439,7 @@
         <a class="btn block" ${goAttr('layby')}>🧾 Layby 客人</a>
         <a class="btn block" ${goAttr('tidy')}>💡 库存容纳整理建议</a>
         <a class="btn block" ${goAttr('import')}>⬆️ 导入 Vend 库存（整体覆盖）</a>
+        <a class="btn block" ${goAttr('wordImport')}>📄 导入货位 Word（仓库 + 店面）</a>
         <a class="btn block" ${goAttr('log')}>🕑 修改记录（谁改了什么）</a></div>
       <div class="card stack"><b>设置</b>
         <label class="field">我的名字（这台设备上的修改会记在这个名字下）<input id="staff" type="text" value="${esc(S.staff)}" placeholder="例如 Rebecca"></label>
@@ -1960,7 +2170,7 @@
       const st = itemStock(it);
       return `<div class="ly-item ${arrived && !it.held ? 'hold' : ''} ${it.held ? 'held' : ''}">
         <a ${goAttr('product', resolveCode(it.code))} class="code">${esc(it.code)}</a> ${esc(itemText(it))} <b>× ${it.qty || 1}</b>
-        <span class="small muted">${esc(shortName(P[resolveCode(it.code)] ? P[resolveCode(it.code)].name : ''))}${st != null ? ` · 库存 ${st}` : ''}</span>
+        <span class="small muted">${esc(shortName(P[resolveCode(it.code)] ? P[resolveCode(it.code)].name : ''))}${st != null ? ` · 库存 ${st}` : ''}</span>${l.status === 'waiting' && !arrived && st > 0 ? ' <span class="pill ok">📦 Vend 显示有货，核对后可通知</span>' : ''}
         ${l.status === 'waiting' ? (arrived ? (it.held ? `<span class="pill ok">✓ 已留出</span> <button class="linkish small" data-lyheld="${esc(l.id)}|${i}">取消</button>` : `<span class="pill warn">⚑ 到货·请单独留出</span> <button class="btn small primary" data-lyheld="${esc(l.id)}|${i}">已留出</button>`) : it.held ? `<span class="pill ok">✓ 已留出</span>` : '') : ''}
       </div>`;
     }).join('');

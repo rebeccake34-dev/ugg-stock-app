@@ -896,5 +896,19 @@ window.I18N_EN = {
 "表示 2 双。颜色可写 CN（Chestnut）、CHOC、BLK、SN 或完整英文名；认不出的字会放进备注。": "means 2 pairs. Colour can be CN (Chestnut), CHOC, BLK, SN or the full English name; unrecognised words go into the note.",
 "例如": "e.g. ",
 "⚠️ 库存表里没有 ": "⚠️ Not in the stock list: ",
-"（可能正在等货，仍会添加）": " (maybe waiting for stock — will still be added)"
+"（可能正在等货，仍会添加）": " (maybe waiting for stock — will still be added)",
+"📦 Vend 显示有货，核对后可通知": "📦 In stock per Vend — check, then notify",
+"导入货位 Word（仓库 + 店面）": "Import location Word sheets (storeroom + store)",
+"📄 导入货位 Word（仓库 + 店面）": "📄 Import location Word sheets (storeroom + store)",
+"导入货位 Word": "Import location Word sheets",
+"✔ 应用勾选的改动": "✔ Apply ticked changes",
+"🔎 对比改动": "🔎 Compare changes",
+"和上次相比没有改动 🎉": "No changes since last time 🎉",
+"处有改动": " changes found",
+"➕ 新增：": "➕ Added: ",
+"➖ 删除：": "➖ Removed: ",
+"✏️ 备注改了：": "✏️ Note changed: ",
+"请至少选一份 Word": "Please choose at least one Word file",
+"正在读取…": "Reading…",
+"读取失败：": "Could not read: "
 };
