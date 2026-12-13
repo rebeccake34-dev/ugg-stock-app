@@ -153,11 +153,15 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 3,
    "cols": 6,
-   "raw": "Ea1024 Morris",
+   "raw": "Ea1024 Morris / AS7034 Norven",
    "items": [
     {
      "code": "EA1024",
      "note": "Morris"
+    },
+    {
+     "code": "AS7034",
+     "note": "Norven"
     }
    ],
    "order": 7
@@ -518,11 +522,15 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 8,
    "cols": 3,
-   "raw": "AS3049K ELIANA",
+   "raw": "AS3049K ELIANA / / AS3141K Ribelle kids",
    "items": [
     {
      "code": "AS3049K",
      "note": "ELIANA"
+    },
+    {
+     "code": "AS3141K",
+     "note": "Ribelle kids"
     }
    ],
    "order": 25
@@ -560,7 +568,7 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 8,
    "cols": 3,
-   "raw": "ASA045 / ASA044 / / ASA032 / ASA038 / / ASA027 / ASA028 / / ASA047 / ASA029 / / ASA030 / ASA043 / / ASA025 / ASA037 / / ASA031 / ASA034 / / ASA054 / AMBRELLE / / ASA036 QUIANA / / (BAGS) / / / ASA066 / ASA068",
+   "raw": "ASA045 / ASA044 / / ASA032 / ASA038 / / ASA027 / ASA028 / / ASA047 / ASA029 / / ASA030 / ASA043 / / ASA025 / ASA037 / / ASA031 / ASA034 / / ASA054 / AMBRELLE / / ASA036 QUIANA / / (BAGS) / / / ASA066 / ASA068 / / ASA046",
    "items": [
     {
      "code": "ASA045",
@@ -633,6 +641,10 @@ window.SEED_DATA = {
     {
      "code": "ASA068",
      "note": ""
+    },
+    {
+     "code": "ASA046",
+     "note": ""
     }
    ],
    "order": 27
@@ -647,11 +659,11 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 8,
    "cols": 3,
-   "raw": "ASZ016 / gift set",
+   "raw": "AS3105K Melub",
    "items": [
     {
-     "code": "ASZ016",
-     "note": "gift set"
+     "code": "AS3105K",
+     "note": "Melub"
     }
    ],
    "order": 28
@@ -689,11 +701,11 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 8,
    "cols": 3,
-   "raw": "AS3105K Melub",
+   "raw": "AS2121K Riliee Kids",
    "items": [
     {
-     "code": "AS3105K",
-     "note": "Melub"
+     "code": "AS2121K",
+     "note": "Riliee Kids"
     }
    ],
    "order": 30
@@ -731,11 +743,11 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 8,
    "cols": 3,
-   "raw": "AS2121K Riliee Kids",
+   "raw": "EA5046N",
    "items": [
     {
-     "code": "AS2121K",
-     "note": "Riliee Kids"
+     "code": "EA5046N",
+     "note": ""
     }
    ],
    "order": 32
@@ -944,15 +956,15 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 3,
    "cols": 3,
-   "raw": "UGG1115134- W CLUGGETTE / / UGG1174584-M VANWYN",
+   "raw": "UGG1115134- W CLUGGETTE / EAZ075-Warm Pack",
    "items": [
     {
      "code": "UGG1115134",
      "note": "W CLUGGETTE"
     },
     {
-     "code": "UGG1174584",
-     "note": "M VANWYN"
+     "code": "EAZ075",
+     "note": "Warm Pack"
     }
    ],
    "order": 43
@@ -1009,11 +1021,23 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 3,
    "cols": 3,
-   "raw": "SHAWLS'S EMPTY BOXES",
+   "raw": "UR8012-Sovra Shawl / AS8014-Velune Scarf / AS8011-Arven Scarf / UR8010-Hugra Shawl",
    "items": [
     {
-     "code": "",
-     "note": "SHAWLS'S EMPTY BOXES"
+     "code": "UR8012",
+     "note": "Sovra Shawl"
+    },
+    {
+     "code": "AS8014",
+     "note": "Velune Scarf"
+    },
+    {
+     "code": "AS8011",
+     "note": "Arven Scarf"
+    },
+    {
+     "code": "UR8010",
+     "note": "Hugra Shawl"
     }
    ],
    "order": 46
@@ -1065,11 +1089,11 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 3,
    "cols": 3,
-   "raw": "LAYBY",
+   "raw": "UR8011-Wynel Shawl",
    "items": [
     {
-     "code": "",
-     "note": "LAYBY"
+     "code": "UR8011",
+     "note": "Wynel Shawl"
     }
    ],
    "order": 49
@@ -1084,16 +1108,8 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 3,
    "cols": 3,
-   "raw": "EA7050 Jianna / EA7064 WOMAN SANDALS / / BA1022",
+   "raw": "EA7090 CLOVEY / / BA1022",
    "items": [
-    {
-     "code": "EA7050",
-     "note": "Jianna"
-    },
-    {
-     "code": "EA7064",
-     "note": "WOMAN SANDALS"
-    },
     {
      "code": "BA1022",
      "note": ""
@@ -1111,7 +1127,7 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 3,
    "cols": 2,
-   "raw": "15820/15720 BIG SIZE / / AS7061 Lunelle / AS7048 Melie Curl / EA7114 ELLERY",
+   "raw": "15820/15720 BIG SIZE / / AS7061 Lunelle / AS7048 Melie Curl / EA7114 ELLERY / AS5035 CAVERO",
    "items": [
     {
      "code": "15820",
@@ -1132,6 +1148,10 @@ window.SEED_DATA = {
     {
      "code": "EA7114",
      "note": "ELLERY"
+    },
+    {
+     "code": "AS5035",
+     "note": "CAVERO"
     }
    ],
    "order": 51
@@ -1146,7 +1166,7 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 3,
    "cols": 2,
-   "raw": "EA2047 LEANNA / / AS3170 Heston",
+   "raw": "EA2047 LEANNA / / AS3170 Heston / / AS2126 CANILA",
    "items": [
     {
      "code": "EA2047",
@@ -1155,6 +1175,10 @@ window.SEED_DATA = {
     {
      "code": "AS3170",
      "note": "Heston"
+    },
+    {
+     "code": "AS2126",
+     "note": "CANILA"
     }
    ],
    "order": 52
@@ -1169,7 +1193,7 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 3,
    "cols": 2,
-   "raw": "AS3068 JADE / / AS3028 JULIA(CHOC) / / AS2126 CANILA",
+   "raw": "AS3068 JADE / / AS3028 JULIA(CHOC) / AS7063-Marlo",
    "items": [
     {
      "code": "AS3068",
@@ -1180,8 +1204,8 @@ window.SEED_DATA = {
      "note": "JULIA(CHOC)"
     },
     {
-     "code": "AS2126",
-     "note": "CANILA"
+     "code": "AS7063",
+     "note": "Marlo"
     }
    ],
    "order": 53
@@ -1284,19 +1308,11 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 3,
    "cols": 5,
-   "raw": "AS3043 NATALIA / / UR12811-Urban Classic Short II",
+   "raw": "AS3043 NATALIA",
    "items": [
     {
      "code": "AS3043",
      "note": "NATALIA"
-    },
-    {
-     "code": "UR12811",
-     "note": "Urban Classic Short II"
-    },
-    {
-     "code": "AS5035",
-     "note": "Cavero"
     }
    ],
    "order": 58
@@ -1311,19 +1327,19 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 3,
    "cols": 5,
-   "raw": "AS4003 SARAH / / UR12711-Urban Classic Mini II",
+   "raw": "AS4003 SARAH / / AS4011-Velair",
    "items": [
     {
      "code": "AS4003",
      "note": "SARAH"
     },
     {
-     "code": "UR12711",
-     "note": "Urban Classic Mini II"
-    },
-    {
      "code": "AS5039",
      "note": "Vallon"
+    },
+    {
+     "code": "AS4011",
+     "note": "Velair"
     }
    ],
    "order": 59
@@ -1338,11 +1354,15 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 3,
    "cols": 5,
-   "raw": "UR3008 SHORT BOW",
+   "raw": "UR12811-Urban Classic Short II / UR3008 SHORT BOW",
    "items": [
     {
      "code": "UR3008",
      "note": "SHORT BOW"
+    },
+    {
+     "code": "UR12811",
+     "note": "Urban Classic Short II"
     }
    ],
    "order": 60
@@ -1357,11 +1377,15 @@ window.SEED_DATA = {
    "colspan": 1,
    "rows": 3,
    "cols": 5,
-   "raw": "UR11737 MINI BOW",
+   "raw": "UR12711-Urban Classic Mini II / UR11737 MINI BOW",
    "items": [
     {
      "code": "UR11737",
      "note": "MINI BOW"
+    },
+    {
+     "code": "UR12711",
+     "note": "Urban Classic Mini II"
     }
    ],
    "order": 61
@@ -1876,6 +1900,14 @@ window.SEED_DATA = {
     {
      "code": "UR8010",
      "note": "HUGRA SHAWL"
+    },
+    {
+     "code": "AS8003",
+     "note": "Snovia"
+    },
+    {
+     "code": "AS8009",
+     "note": "Fealara"
     }
    ],
    "order": 88
@@ -1924,6 +1956,10 @@ window.SEED_DATA = {
     {
      "code": "EA7088",
      "note": ""
+    },
+    {
+     "code": "AS5035",
+     "note": ""
     }
    ],
    "order": 90
@@ -1935,14 +1971,6 @@ window.SEED_DATA = {
    "sub": "下柜",
    "raw": "AS8009 Fealara / AS8003 Snovia / ASA035 Lennon / ASZ018 Puni Glove / EAA010 Stacey / ASZ046 Nuttoa Glove / ASA051 Palra",
    "items": [
-    {
-     "code": "AS8009",
-     "note": "Fealara"
-    },
-    {
-     "code": "AS8003",
-     "note": "Snovia"
-    },
     {
      "code": "ASA035",
      "note": "Lennon"
@@ -1962,6 +1990,14 @@ window.SEED_DATA = {
     {
      "code": "ASA051",
      "note": "Palra"
+    },
+    {
+     "code": "ASZ054",
+     "note": "MERRA"
+    },
+    {
+     "code": "ASA060",
+     "note": "Norya"
     }
    ],
    "order": 91
@@ -5161,7 +5197,7 @@ window.SEED_DATA = {
   "unitNames": {},
   "vendImportedAt": "2026-11-18T17:55:00"
  },
- "version": "2026-11-26-map",
+ "version": "2026-12-13-map",
  "locPatch": [
   {
    "id": "R1-3-5",
@@ -5685,6 +5721,702 @@ window.SEED_DATA = {
     {
      "code": "AS5024",
      "note": "MARVEN"
+    }
+   ]
+  },
+  {
+   "id": "R1-2-6",
+   "from": [
+    {
+     "code": "EA1024",
+     "note": "Morris"
+    }
+   ],
+   "to": [
+    {
+     "code": "EA1024",
+     "note": "Morris"
+    },
+    {
+     "code": "AS7034",
+     "note": "Norven"
+    }
+   ]
+  },
+  {
+   "id": "R3-1-1",
+   "from": [
+    {
+     "code": "AS3049K",
+     "note": "ELIANA"
+    }
+   ],
+   "to": [
+    {
+     "code": "AS3049K",
+     "note": "ELIANA"
+    },
+    {
+     "code": "AS3141K",
+     "note": "Ribelle kids"
+    }
+   ]
+  },
+  {
+   "id": "R3-1-3",
+   "from": [
+    {
+     "code": "ASA045",
+     "note": ""
+    },
+    {
+     "code": "ASA044",
+     "note": ""
+    },
+    {
+     "code": "ASA032",
+     "note": ""
+    },
+    {
+     "code": "ASA038",
+     "note": ""
+    },
+    {
+     "code": "ASA027",
+     "note": ""
+    },
+    {
+     "code": "ASA028",
+     "note": ""
+    },
+    {
+     "code": "ASA047",
+     "note": ""
+    },
+    {
+     "code": "ASA029",
+     "note": ""
+    },
+    {
+     "code": "ASA030",
+     "note": ""
+    },
+    {
+     "code": "ASA043",
+     "note": ""
+    },
+    {
+     "code": "ASA025",
+     "note": ""
+    },
+    {
+     "code": "ASA037",
+     "note": ""
+    },
+    {
+     "code": "ASA031",
+     "note": ""
+    },
+    {
+     "code": "ASA034",
+     "note": ""
+    },
+    {
+     "code": "ASA054",
+     "note": "AMBRELLE"
+    },
+    {
+     "code": "ASA036",
+     "note": "QUIANA / / (BAGS)"
+    },
+    {
+     "code": "ASA066",
+     "note": ""
+    },
+    {
+     "code": "ASA068",
+     "note": ""
+    }
+   ],
+   "to": [
+    {
+     "code": "ASA045",
+     "note": ""
+    },
+    {
+     "code": "ASA044",
+     "note": ""
+    },
+    {
+     "code": "ASA032",
+     "note": ""
+    },
+    {
+     "code": "ASA038",
+     "note": ""
+    },
+    {
+     "code": "ASA027",
+     "note": ""
+    },
+    {
+     "code": "ASA028",
+     "note": ""
+    },
+    {
+     "code": "ASA047",
+     "note": ""
+    },
+    {
+     "code": "ASA029",
+     "note": ""
+    },
+    {
+     "code": "ASA030",
+     "note": ""
+    },
+    {
+     "code": "ASA043",
+     "note": ""
+    },
+    {
+     "code": "ASA025",
+     "note": ""
+    },
+    {
+     "code": "ASA037",
+     "note": ""
+    },
+    {
+     "code": "ASA031",
+     "note": ""
+    },
+    {
+     "code": "ASA034",
+     "note": ""
+    },
+    {
+     "code": "ASA054",
+     "note": "AMBRELLE"
+    },
+    {
+     "code": "ASA036",
+     "note": "QUIANA / / (BAGS)"
+    },
+    {
+     "code": "ASA066",
+     "note": ""
+    },
+    {
+     "code": "ASA068",
+     "note": ""
+    },
+    {
+     "code": "ASA046",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "R3-2-1",
+   "from": [
+    {
+     "code": "ASZ016",
+     "note": "gift set"
+    }
+   ],
+   "to": [
+    {
+     "code": "AS3105K",
+     "note": "Melub"
+    }
+   ]
+  },
+  {
+   "id": "R3-3-1",
+   "from": [
+    {
+     "code": "AS3105K",
+     "note": "Melub"
+    }
+   ],
+   "to": [
+    {
+     "code": "AS2121K",
+     "note": "Riliee Kids"
+    }
+   ]
+  },
+  {
+   "id": "R3-4-1",
+   "from": [
+    {
+     "code": "AS2121K",
+     "note": "Riliee Kids"
+    }
+   ],
+   "to": [
+    {
+     "code": "EA5046N",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "R4-1-2",
+   "from": [
+    {
+     "code": "UGG1115134",
+     "note": "W CLUGGETTE"
+    },
+    {
+     "code": "UGG1174584",
+     "note": "M VANWYN"
+    }
+   ],
+   "to": [
+    {
+     "code": "UGG1115134",
+     "note": "W CLUGGETTE"
+    },
+    {
+     "code": "EAZ075",
+     "note": "Warm Pack"
+    }
+   ]
+  },
+  {
+   "id": "R4-2-2",
+   "from": [
+    {
+     "code": "",
+     "note": "SHAWLS'S EMPTY BOXES"
+    }
+   ],
+   "to": [
+    {
+     "code": "UR8012",
+     "note": "Sovra Shawl"
+    },
+    {
+     "code": "AS8014",
+     "note": "Velune Scarf"
+    },
+    {
+     "code": "AS8011",
+     "note": "Arven Scarf"
+    },
+    {
+     "code": "UR8010",
+     "note": "Hugra Shawl"
+    }
+   ]
+  },
+  {
+   "id": "R4-3-2",
+   "from": [
+    {
+     "code": "",
+     "note": "LAYBY"
+    }
+   ],
+   "to": [
+    {
+     "code": "UR8011",
+     "note": "Wynel Shawl"
+    }
+   ]
+  },
+  {
+   "id": "R4-3-3",
+   "from": [
+    {
+     "code": "EA7050",
+     "note": "Jianna"
+    },
+    {
+     "code": "EA7064",
+     "note": "WOMAN SANDALS"
+    },
+    {
+     "code": "BA1022",
+     "note": ""
+    }
+   ],
+   "to": [
+    {
+     "code": "BA1022",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "R5-1-1",
+   "from": [
+    {
+     "code": "15820",
+     "note": ""
+    },
+    {
+     "code": "15720",
+     "note": "BIG SIZE"
+    },
+    {
+     "code": "AS7061",
+     "note": "Lunelle"
+    },
+    {
+     "code": "AS7048",
+     "note": "Melie Curl"
+    },
+    {
+     "code": "EA7114",
+     "note": "ELLERY"
+    }
+   ],
+   "to": [
+    {
+     "code": "15820",
+     "note": ""
+    },
+    {
+     "code": "15720",
+     "note": "BIG SIZE"
+    },
+    {
+     "code": "AS7061",
+     "note": "Lunelle"
+    },
+    {
+     "code": "AS7048",
+     "note": "Melie Curl"
+    },
+    {
+     "code": "EA7114",
+     "note": "ELLERY"
+    },
+    {
+     "code": "AS5035",
+     "note": "CAVERO"
+    }
+   ]
+  },
+  {
+   "id": "R5-1-2",
+   "from": [
+    {
+     "code": "EA2047",
+     "note": "LEANNA"
+    },
+    {
+     "code": "AS3170",
+     "note": "Heston"
+    }
+   ],
+   "to": [
+    {
+     "code": "EA2047",
+     "note": "LEANNA"
+    },
+    {
+     "code": "AS3170",
+     "note": "Heston"
+    },
+    {
+     "code": "AS2126",
+     "note": "CANILA"
+    }
+   ]
+  },
+  {
+   "id": "R5-2-1",
+   "from": [
+    {
+     "code": "AS3068",
+     "note": "JADE"
+    },
+    {
+     "code": "AS3028",
+     "note": "JULIA(CHOC)"
+    },
+    {
+     "code": "AS2126",
+     "note": "CANILA"
+    }
+   ],
+   "to": [
+    {
+     "code": "AS3068",
+     "note": "JADE"
+    },
+    {
+     "code": "AS3028",
+     "note": "JULIA(CHOC)"
+    },
+    {
+     "code": "AS7063",
+     "note": "Marlo"
+    }
+   ]
+  },
+  {
+   "id": "R6-1-2",
+   "from": [
+    {
+     "code": "AS3043",
+     "note": "NATALIA"
+    },
+    {
+     "code": "UR12811",
+     "note": "Urban Classic Short II"
+    },
+    {
+     "code": "AS5035",
+     "note": "Cavero"
+    }
+   ],
+   "to": [
+    {
+     "code": "AS3043",
+     "note": "NATALIA"
+    }
+   ]
+  },
+  {
+   "id": "R6-1-3",
+   "from": [
+    {
+     "code": "AS4003",
+     "note": "SARAH"
+    },
+    {
+     "code": "UR12711",
+     "note": "Urban Classic Mini II"
+    },
+    {
+     "code": "AS5039",
+     "note": "Vallon"
+    }
+   ],
+   "to": [
+    {
+     "code": "AS4003",
+     "note": "SARAH"
+    },
+    {
+     "code": "AS5039",
+     "note": "Vallon"
+    },
+    {
+     "code": "AS4011",
+     "note": "Velair"
+    }
+   ]
+  },
+  {
+   "id": "R6-1-4",
+   "from": [
+    {
+     "code": "UR3008",
+     "note": "SHORT BOW"
+    }
+   ],
+   "to": [
+    {
+     "code": "UR3008",
+     "note": "SHORT BOW"
+    },
+    {
+     "code": "UR12811",
+     "note": "Urban Classic Short II"
+    }
+   ]
+  },
+  {
+   "id": "R6-1-5",
+   "from": [
+    {
+     "code": "UR11737",
+     "note": "MINI BOW"
+    }
+   ],
+   "to": [
+    {
+     "code": "UR11737",
+     "note": "MINI BOW"
+    },
+    {
+     "code": "UR12711",
+     "note": "Urban Classic Mini II"
+    }
+   ]
+  },
+  {
+   "id": "S16-D",
+   "from": [
+    {
+     "code": "UR8002",
+     "note": "wool plaid"
+    },
+    {
+     "code": "UR8006",
+     "note": "Oatumn"
+    },
+    {
+     "code": "UR8007",
+     "note": "Fedora"
+    },
+    {
+     "code": "UR8006",
+     "note": "Zoe"
+    },
+    {
+     "code": "AS8005",
+     "note": "Solara"
+    },
+    {
+     "code": "AS8013",
+     "note": "VELIN"
+    },
+    {
+     "code": "UR8010",
+     "note": "HUGRA SHAWL"
+    }
+   ],
+   "to": [
+    {
+     "code": "UR8002",
+     "note": "wool plaid"
+    },
+    {
+     "code": "UR8006",
+     "note": "Oatumn"
+    },
+    {
+     "code": "UR8007",
+     "note": "Fedora"
+    },
+    {
+     "code": "UR8006",
+     "note": "Zoe"
+    },
+    {
+     "code": "AS8005",
+     "note": "Solara"
+    },
+    {
+     "code": "AS8013",
+     "note": "VELIN"
+    },
+    {
+     "code": "UR8010",
+     "note": "HUGRA SHAWL"
+    },
+    {
+     "code": "AS8003",
+     "note": "Snovia"
+    },
+    {
+     "code": "AS8009",
+     "note": "Fealara"
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "from": [
+    {
+     "code": "EA7098",
+     "note": ""
+    },
+    {
+     "code": "EA7034",
+     "note": ""
+    },
+    {
+     "code": "EA7088",
+     "note": ""
+    }
+   ],
+   "to": [
+    {
+     "code": "EA7098",
+     "note": ""
+    },
+    {
+     "code": "EA7034",
+     "note": ""
+    },
+    {
+     "code": "EA7088",
+     "note": ""
+    },
+    {
+     "code": "AS5035",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "S18-D",
+   "from": [
+    {
+     "code": "AS8009",
+     "note": "Fealara"
+    },
+    {
+     "code": "AS8003",
+     "note": "Snovia"
+    },
+    {
+     "code": "ASA035",
+     "note": "Lennon"
+    },
+    {
+     "code": "ASZ018",
+     "note": "Puni Glove"
+    },
+    {
+     "code": "EAA010",
+     "note": "Stacey"
+    },
+    {
+     "code": "ASZ046",
+     "note": "Nuttoa Glove"
+    },
+    {
+     "code": "ASA051",
+     "note": "Palra"
+    }
+   ],
+   "to": [
+    {
+     "code": "ASA035",
+     "note": "Lennon"
+    },
+    {
+     "code": "ASZ018",
+     "note": "Puni Glove"
+    },
+    {
+     "code": "EAA010",
+     "note": "Stacey"
+    },
+    {
+     "code": "ASZ046",
+     "note": "Nuttoa Glove"
+    },
+    {
+     "code": "ASA051",
+     "note": "Palra"
+    },
+    {
+     "code": "ASZ054",
+     "note": "MERRA"
+    },
+    {
+     "code": "ASA060",
+     "note": "Norya"
     }
    ]
   }
